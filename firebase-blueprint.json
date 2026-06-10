@@ -1,0 +1,114 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "Skincare product details and reviews",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "category": { "type": "string" },
+        "price": { "type": "number" },
+        "oldPrice": { "type": "number" },
+        "description": { "type": "string" },
+        "ingredients": { "type": "array" },
+        "imageEmoji": { "type": "string" },
+        "rating": { "type": "number" },
+        "reviewsCount": { "type": "number" }
+      },
+      "required": ["id", "name", "category", "price", "description"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": " Skincare product delivery order parameters",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "orderNumber": { "type": "string" },
+        "date": { "type": "string" },
+        "status": { "type": "string" },
+        "customerName": { "type": "string" },
+        "email": { "type": "string" },
+        "phone": { "type": "string" },
+        "address": { "type": "string" },
+        "postalCode": { "type": "string" },
+        "totalAmount": { "type": "number" },
+        "autoEmailContent": { "type": "string" }
+      },
+      "required": ["id", "orderNumber", "date", "status", "customerName", "phone", "address", "totalAmount"]
+    },
+    "User": {
+      "title": "User",
+      "description": "Skincare application staff or customer identity credential",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "username": { "type": "string" },
+        "password": { "type": "string" },
+        "type": { "type": "string", "enum": ["admin", "staff", "glowing_user"] }
+      },
+      "required": ["id", "username", "password", "type"]
+    },
+    "Transformation": {
+      "title": "Transformation",
+      "description": "Before and After skincare treatment graphics and results",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "beforeImage": { "type": "string" },
+        "afterImage": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "title", "description", "beforeImage", "afterImage"]
+    },
+    "Sitemap": {
+      "title": "Sitemap",
+      "description": "Dynamically classified website footer link maps",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "category": { "type": "string" },
+        "links": { "type": "array" }
+      },
+      "required": ["id", "category"]
+    },
+    "CategoryList": {
+      "title": "CategoryList",
+      "description": " Skincare product taxonomy tags list",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "categories": { "type": "array" }
+      },
+      "required": ["id", "categories"]
+    }
+  },
+  "firestore": {
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Skincare formulation items"
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Dispatched customer delivery parameters"
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/User" },
+      "description": "Database personnel credentials"
+    },
+    "/transformations/{transformationId}": {
+      "schema": { "$ref": "#/entities/Transformation" },
+      "description": "Clinical skin glow records"
+    },
+    "/sitemaps/{sitemapId}": {
+      "schema": { "$ref": "#/entities/Sitemap" },
+      "description": "Dynamic layout sitemaps"
+    },
+    "/system/categories": {
+      "schema": { "$ref": "#/entities/CategoryList" },
+      "description": "Skincare filter taxonomies singleton"
+    }
+  }
+}

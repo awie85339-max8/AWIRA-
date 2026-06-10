@@ -1,0 +1,39 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Allow read & write to all collections for application/server-side sync
+    match /products/{productId} {
+      allow read, write: if true;
+    }
+
+    match /orders/{orderId} {
+      allow read, write: if true;
+    }
+
+    match /users/{userId} {
+      allow read, write: if true;
+    }
+
+    match /transformations/{transformationId} {
+      allow read, write: if true;
+    }
+
+    match /sitemaps/{sitemapId} {
+      allow read, write: if true;
+    }
+
+    match /system/{id} {
+      allow read, write: if true;
+    }
+
+    match /billboards/{billboardId} {
+      allow read, write: if true;
+    }
+
+    // Global Safety Net default deny for other paths
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

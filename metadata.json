@@ -1,0 +1,8 @@
+{
+  "name": "Remix: AWiRA Skincare",
+  "description": "An international standard luxurious, professional skincare application for AWiRA brand, featuring dynamic search, product customization, ingredients advantage section, order automated emails, printable receipt systems, and fully locked multi-user admin panel built on 7 June 2026.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
