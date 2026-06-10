@@ -151,22 +151,23 @@ interface NavbarProps {
   };
 
   return (
-    <nav className="fixed top-0 left-0 right-0 h-20 bg-[#121214]/95 text-stone-100 backdrop-blur-md border-b border-stone-800 z-50 px-4 md:px-12 flex items-center justify-between no-print">
+    <>
+      <nav className="fixed top-0 left-0 right-0 h-20 bg-[#121214]/95 text-stone-100 backdrop-blur-md border-b border-stone-800 z-50 px-2 sm:px-6 md:px-12 flex items-center justify-between no-print">
       {/* Brand Logo */}
       <div 
         onClick={() => {
           if (onShopClick) onShopClick();
         }}
-        className="cursor-pointer"
+        className="cursor-pointer flex-shrink-0"
       >
-        <span className="font-serif text-3xl font-extrabold tracking-[6px] text-[#BF9B30]">AWiRA</span>
-        <span className="hidden md:block font-sans text-[9px] tracking-[2px] uppercase text-[#BF9B30]/60 block mt-[-4px]">
+        <span className="font-serif text-2xl sm:text-3xl font-extrabold tracking-[2px] sm:tracking-[6px] text-[#BF9B30]">AWiRA</span>
+        <span className="hidden md:block font-sans text-[9px] tracking-[2px] uppercase text-[#BF9B30]/60 mt-[-4px]">
           Science of Beauty
         </span>
       </div>
 
       {/* Nav Actions */}
-      <div className="flex items-center gap-2 md:gap-6">
+      <div className="flex items-center gap-1 sm:gap-2 md:gap-4 lg:gap-6">
         {/* Centralized Status Indicators */}
         <div className="hidden lg:flex items-center gap-2 text-xs text-stone-400">
           <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
@@ -176,21 +177,21 @@ interface NavbarProps {
         {/* Dynamic Search Box trigger */}
         <button 
           onClick={() => setIsSearchOpen(!isSearchOpen)}
-          className="p-2.5 rounded-full hover:bg-stone-800 transition-colors text-stone-200"
+          className="p-1.5 sm:p-2.5 rounded-full hover:bg-stone-800 transition-colors text-stone-200"
           title="Search Products"
         >
-          <Search size={20} />
+          <Search size={18} className="sm:w-5 sm:h-5" />
         </button>
 
         {/* Wishlist Icon */}
         <button 
           onClick={() => setIsWishlistOpen(true)}
-          className="relative p-2.5 rounded-full hover:bg-stone-800 transition-colors text-stone-200"
+          className="relative p-1.5 sm:p-2.5 rounded-full hover:bg-stone-800 transition-colors text-stone-200"
           title="My Wishlist"
         >
-          <Heart size={20} />
+          <Heart size={18} className="sm:w-5 sm:h-5" />
           {wishlist.length > 0 && (
-            <span className="absolute -top-1 -right-1 bg-[#BF9B30] text-[#FAF9F6] text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center font-mono">
+            <span className="absolute -top-1 -right-1 bg-[#BF9B30] text-[#FAF9F6] text-[9px] font-bold w-4 h-4 sm:w-5 sm:h-5 rounded-full flex items-center justify-center font-mono">
               {wishlist.length}
             </span>
           )}
@@ -199,12 +200,12 @@ interface NavbarProps {
         {/* Shopping Cart Icon */}
         <button 
           onClick={() => setIsCartOpen(true)}
-          className="relative p-2.5 rounded-full hover:bg-stone-800 transition-colors text-stone-200"
+          className="relative p-1.5 sm:p-2.5 rounded-full hover:bg-stone-800 transition-colors text-stone-200"
           title="Shopping Cart"
         >
-          <ShoppingBag size={20} />
+          <ShoppingBag size={18} className="sm:w-5 sm:h-5" />
           {cartCount > 0 && (
-            <span className="absolute -top-1 -right-1 bg-[#BF9B30] text-[#FAF9F6] text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center font-mono">
+            <span className="absolute -top-1 -right-1 bg-[#BF9B30] text-[#FAF9F6] text-[9px] font-bold w-4 h-4 sm:w-5 sm:h-5 rounded-full flex items-center justify-center font-mono">
               {cartCount}
             </span>
           )}
@@ -215,7 +216,7 @@ interface NavbarProps {
           onClick={() => {
             if (onShopClick) onShopClick();
           }}
-          className="px-4 py-2 text-xs font-bold uppercase tracking-wider text-stone-300 hover:text-[#BF9B30] transition-colors"
+          className="px-2 sm:px-3 py-2 text-[11px] sm:text-xs font-bold uppercase tracking-wider text-stone-300 hover:text-[#BF9B30] transition-colors"
           title="Shop section"
         >
           Shop
@@ -224,21 +225,22 @@ interface NavbarProps {
         {/* Dynamic Unified Access Account Switch */}
         <button 
           onClick={onUserPanelToggle}
-          className={`flex items-center gap-2 px-4 py-2 rounded-full border transition-all text-xs font-semibold uppercase tracking-wider ${
+          className={`flex items-center gap-1.5 px-2 py-1.5 sm:px-4 sm:py-2 rounded-full border transition-all text-[11px] sm:text-xs font-semibold uppercase tracking-wider ${
             isUserPanel 
               ? "bg-[#BF9B30] border-transparent text-[#FAF9F6]" 
               : "bg-transparent border-[#BF9B30] text-[#BF9B30] hover:bg-[#BF9B30]/10"
           }`}
           title="Go to Account Segment / Tracking / Workspace"
         >
-          <User size={15} />
-          <span>Account</span>
+          <User size={14} className="sm:w-3.5 sm:h-3.5" />
+          <span className="hidden xs:inline">Account</span>
         </button>
       </div>
+    </nav>
 
-      {/* SEARCH OVERLAY SCREEN */}
-      {isSearchOpen && (
-        <div className="absolute top-20 left-0 right-0 bg-[#121214] border-b border-stone-800 p-6 shadow-lg z-40 animate-fadeIn">
+    {/* SEARCH OVERLAY SCREEN */}
+    {isSearchOpen && (
+      <div className="fixed top-20 left-0 right-0 bg-[#121214] border-b border-stone-800 p-6 shadow-lg z-40 animate-fadeIn">
           <div className="max-w-4xl mx-auto flex items-center justify-between gap-4">
             <input 
               type="text"
@@ -396,20 +398,20 @@ interface NavbarProps {
       {/* SHOPPING CART DRAWER & CHECKOUT FORMS */}
       {isCartOpen && (
         <div className="fixed inset-0 bg-black/85 backdrop-blur-xs z-50 flex justify-end">
-          <div className="w-full max-w-lg bg-black border-l border-stone-800 h-full shadow-2xl flex flex-col p-6 overflow-y-auto text-white">
+          <div className="w-full sm:max-w-lg bg-black border-l border-stone-800 h-full shadow-2xl flex flex-col p-4 sm:p-6 overflow-y-auto text-white">
             {/* Header Area */}
-            <div className="flex items-center justify-between border-b border-stone-800 pb-4 mb-4">
+            <div className="flex items-center justify-between border-b border-stone-800 pb-3 sm:pb-4 mb-4">
               <div className="flex items-center gap-2">
-                <ShoppingBag className="text-yellow-400" size={22} />
-                <h3 className="font-serif text-lg font-bold text-white tracking-wide">
+                <ShoppingBag className="text-yellow-400 sm:w-5.5 sm:h-5.5" size={20} />
+                <h3 className="font-serif text-sm sm:text-lg font-bold text-white tracking-wide">
                   Your cosmetics in the bag <span className="text-yellow-400 font-mono">({cartCount})</span>
                 </h3>
               </div>
               <button 
                 onClick={() => setIsCartOpen(false)}
-                className="p-2 rounded-full hover:bg-stone-950 text-stone-400 hover:text-white cursor-pointer transition-colors"
+                className="p-1.5 sm:p-2 rounded-full hover:bg-stone-900 text-stone-400 hover:text-white cursor-pointer transition-colors"
               >
-                <X size={20} />
+                <X size={18} />
               </button>
             </div>
 
@@ -456,33 +458,33 @@ interface NavbarProps {
                   {cart.map((item) => (
                     <div 
                       key={item.product.id} 
-                      className="flex items-center justify-between gap-3 p-3 bg-black border border-stone-800 rounded-xl hover:border-stone-700 transition-colors"
+                      className="flex flex-col xs:flex-row xs:items-center justify-between gap-3 p-3 bg-black border border-stone-800 rounded-xl hover:border-stone-750 transition-colors"
                     >
-                      <div className="flex items-center gap-3">
-                        <span className="text-2xl text-stone-100">{item.product.imageEmoji}</span>
+                      <div className="flex items-center gap-2 sm:gap-3">
+                        <span className="text-xl sm:text-2xl text-stone-100">{item.product.imageEmoji}</span>
                         <div className="text-left">
-                          <h4 className="text-xs font-bold text-white max-w-[180px] truncate">{item.product.name}</h4>
+                          <h4 className="text-xs font-bold text-white max-w-[140px] truncate">{item.product.name}</h4>
                           <p className="text-[10px] text-yellow-400 font-sans font-bold mt-0.5">
                             Rs {item.product.price} each
                           </p>
                         </div>
                       </div>
 
-                      <div className="flex items-center gap-3">
+                      <div className="flex items-center justify-between xs:justify-end gap-3 w-full xs:w-auto mt-2 xs:mt-0 pt-2 xs:pt-0 border-t xs:border-t-0 border-stone-900">
                         {/* Quantity selectors with instant triggers */}
                         <div className="flex items-center border border-stone-750 rounded-lg overflow-hidden bg-stone-950 shadow-inner">
                           <button 
                             onClick={() => updateCartQty(item.product.id, item.quantity - 1)}
-                            className="px-2.5 py-1 text-xs font-bold text-stone-400 hover:bg-stone-800 hover:text-stone-100 cursor-pointer select-none"
+                            className="px-2 py-0.5 text-xs font-bold text-stone-400 hover:bg-stone-800 hover:text-stone-105 cursor-pointer select-none"
                           >
                             -
                           </button>
-                          <span className="px-2.5 py-1 text-xs font-mono font-bold text-[#FAF9F6] bg-stone-900 shadow">
+                          <span className="px-2.5 py-0.5 text-xs font-mono font-bold text-[#FAF9F6] bg-stone-900 shadow">
                             {item.quantity}
                           </span>
                           <button 
                             onClick={() => updateCartQty(item.product.id, item.quantity + 1)}
-                            className="px-2.5 py-1 text-xs font-bold text-stone-400 hover:bg-stone-800 hover:text-stone-100 cursor-pointer select-none"
+                            className="px-2 py-0.5 text-xs font-bold text-stone-400 hover:bg-stone-800 hover:text-stone-105 cursor-pointer select-none"
                           >
                             +
                           </button>
@@ -491,10 +493,10 @@ interface NavbarProps {
                         {/* Direct Delete product option */}
                         <button 
                           onClick={() => removeFromCart(item.product.id)}
-                          className="flex items-center gap-1 text-xs font-semibold text-rose-400 hover:text-rose-300 bg-rose-500/10 hover:bg-rose-500/20 px-2 py-1.5 rounded-lg transition-all cursor-pointer"
+                          className="flex items-center gap-1 text-[11px] font-semibold text-rose-400 hover:text-rose-300 bg-rose-500/10 hover:bg-rose-500/20 px-2 py-1 sm:py-1.5 rounded-lg transition-all cursor-pointer"
                           title="Delete from cart"
                         >
-                          <Trash2 size={14} />
+                          <Trash2 size={12} />
                           <span>Delete</span>
                         </button>
                       </div>
@@ -703,6 +705,6 @@ interface NavbarProps {
           </button>
         </div>
       )}
-    </nav>
+    </>
   );
 }
